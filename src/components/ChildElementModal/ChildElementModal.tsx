@@ -1,5 +1,6 @@
 import { useEffect, useId } from 'react'
 import type { ChildElementKind } from '../../types/blockChild'
+import { ChildElementCard } from '../../UI/ChildElementCard/ChildElementCard'
 import styles from './ChildElementModal.module.scss'
 
 type ChildElementModalProps = {
@@ -42,19 +43,13 @@ export function ChildElementModal({ open, onClose, onSelect }: ChildElementModal
         onClick={(e) => e.stopPropagation()}
       >
         <h2 id={titleId} className={styles.title}>
-          Тип элемента
+          Выберите тип элемента
         </h2>
-        <p className={styles.hint}>Выберите, что добавить в блок.</p>
+        <p className={styles.hint}>Ниже три типа элемента — выберите нужный.</p>
         <div className={styles.grid}>
-          <button type="button" className={styles.pick} onClick={() => handlePick('text')}>
-            Текст
-          </button>
-          <button type="button" className={styles.pick} onClick={() => handlePick('container')}>
-            Контейнер
-          </button>
-          <button type="button" className={styles.pick} onClick={() => handlePick('image')}>
-            Картинка
-          </button>
+          <ChildElementCard kind="text" onSelect={handlePick} />
+          <ChildElementCard kind="container" onSelect={handlePick} />
+          <ChildElementCard kind="image" onSelect={handlePick} />
         </div>
       </div>
     </div>

@@ -8,6 +8,7 @@ import {
 } from '../BlockEditorWorkspace/BlockEditorWorkspace'
 import { BlockTypeModal } from '../BlockTypeModal/BlockTypeModal'
 import { PrimaryButton } from '../../UI/PrimaryButton/PrimaryButton'
+import { downloadExportedResult } from '../../utils/exportBlockResult'
 import styles from './HomeContent.module.scss'
 
 type PlacedBlock = {
@@ -80,6 +81,16 @@ export function HomeContent() {
                 onClick={() => workspaceRef.current?.openAddElementModal()}
               >
                 Добавить элемент
+              </PrimaryButton>
+              <PrimaryButton
+                size="compact"
+                title="Скачать result.tsx и result.module.scss для вставки в другой проект"
+                onClick={() => {
+                  if (!editingBlock) return
+                  downloadExportedResult(editingBlock.kind, editingBlock.elements)
+                }}
+              >
+                Экспорт
               </PrimaryButton>
             </div>
           )}
