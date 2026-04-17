@@ -25,3 +25,18 @@
     outline-offset: 3px;
   }
 }
+
+.compact {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.8rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 4px 14px rgba(0, 0, 0, 0.28);
+
+  &:hover {
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 6px 18px rgba(0, 0, 0, 0.34);
+  }
+
+  &:focus-visible {
+    outline-offset: 2px;
+  }
+}
