@@ -1,73 +1,81 @@
-# React + TypeScript + Vite
+# build-section
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Визуальный конструктор секций страницы. Собираете шапку, секцию или подвал из текста, контейнеров и картинок — затем экспортируете готовый React-компонент и вставляете его в другой проект.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+создать блок → наполнить элементами → подправить в предпросмотре → экспорт
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Зачем это
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Когда нужно быстро собрать кусок интерфейса и унести его в приложение, а не рисовать разметку вручную. Редактор показывает блок как он будет выглядеть, а кнопка **Экспорт** отдаёт два файла: `result.tsx` и `result.module.scss`.
+
+---
+
+## Возможности
+
+| | |
+| --- | --- |
+| **Три типа блока** | Шапка, секция, подвал |
+| **Три типа элемента** | Текст, контейнер, картинка |
+| **Вложенность** | Контейнеры можно наполнять другими элементами |
+| **Живой предпросмотр** | Центр экрана — то, что получится |
+| **Размеры** | Тяните маркеры на границах выбранного элемента |
+| **Цвет контейнера** | HEX-фон в панели слева |
+| **Дубликат** | `Ctrl`+клик (`⌘`+клик) — копия рядом, если хватает ширины |
+| **Удаление** | `Delete` / `Backspace` по выбранному элементу |
+| **Экспорт** | Скачиваются `result.tsx` + `result.module.scss` |
+
+---
+
+## Как пользоваться
+
+```mermaid
+flowchart LR
+  A[Создать блок] --> B[Добавить элементы]
+  B --> C[Править в предпросмотре]
+  C --> D[Экспорт]
 ```
+
+1. **Создать блок** — выбрать шапку, секцию или подвал.
+2. **Добавить элемент** — текст, контейнер или картинку. В контейнер можно класть новые элементы.
+3. Справа — дерево и поля (текст, адрес картинки, вложенность). Слева — размер выбранного элемента и цвет контейнера. В центре — предпросмотр: клик выбирает, маркеры меняют ширину и высоту.
+4. **Экспорт** — два файла для вставки в другой React-проект.
+
+Положите их рядом и подключите:
+
+```tsx
+import { Result } from './result'
+
+export function Page() {
+  return <Result />
+}
+```
+
+---
+
+## Запуск
+
+Нужны Node.js и npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Откроется [http://localhost:7777/](http://localhost:7777/).
+
+| Команда | Что делает |
+| --- | --- |
+| `npm run dev` | Локальный сервер |
+| `npm run build` | Сборка |
+| `npm run preview` | Просмотр сборки |
+| `npm run lint` | ESLint |
+
+---
+
+## Стек
+
+React 19 · TypeScript · Vite · Sass-модули
